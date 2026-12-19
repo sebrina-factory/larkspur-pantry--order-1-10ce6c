@@ -28,3 +28,15 @@ def check_allergen_swap(contains_declared_allergen: bool) -> bool:
     if not isinstance(contains_declared_allergen, bool):
         raise TypeError("contains_declared_allergen must be a boolean")
     return contains_declared_allergen
+
+
+# --- stage: is_before_cutoff ---
+@helper("Return True if change is made before the delivery cutoff time.")
+def is_before_cutoff(delivery_day: int, change_day: int, change_hour: int) -> bool:
+    cutoff_day = delivery_day - 1
+    cutoff_hour = 18
+    if change_day < cutoff_day:
+        return True
+    if change_day == cutoff_day and change_hour < cutoff_hour:
+        return True
+    return False
