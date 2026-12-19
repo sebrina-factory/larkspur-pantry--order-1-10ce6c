@@ -40,3 +40,9 @@ def is_before_cutoff(delivery_day: int, change_day: int, change_hour: int) -> bo
     if change_day == cutoff_day and change_hour < cutoff_hour:
         return True
     return False
+
+
+# --- stage: requires_office_approval ---
+@helper("Return True if the order requires office channel approval.")
+def requires_office_approval(order_id: str) -> bool:
+    return order_id.startswith("office-")
