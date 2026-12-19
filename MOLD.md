@@ -8,7 +8,7 @@ Goal: Build a box desk that handles customer tickets end to end for skips, pause
 
 ## Approval
 
-Above 0 cents (exclusive) waits for approval in `office-orders`. Source: ask:tomas#27
+Above 2000 cents (exclusive) waits for approval in `accounts`. Source: change:larkspur-change-1
 
 ## Rules
 
@@ -23,6 +23,7 @@ Above 0 cents (exclusive) waits for approval in `office-orders`. Source: ask:tom
 | R6 | A box is for Thursday delivery | Closing cutoff is Tuesday 18:00 Irish time; changes after cutoff apply to the following week | ask:declan#5 |
 | R7 | A box is for Saturday delivery | Closing cutoff is Thursday 18:00 Irish time; changes after cutoff apply to the following week | ask:declan#5 |
 | R8 | An order ID starts with office- | Any refund or change on an office order needs approval in #office-orders first | ask:tomas#27 |
+| CHANGE-larkspur-change-1 | from now on (overrides older rules where they differ) | Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00. | change:larkspur-change-1 |
 
 ## Hand to a person
 
