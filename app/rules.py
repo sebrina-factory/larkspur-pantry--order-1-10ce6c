@@ -20,3 +20,11 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
 
 import datetime  # noqa: E402,F401
 import math  # noqa: E402,F401
+
+
+# --- stage: check_allergen_swap ---
+@helper("Return True if swap must be refused due to declared allergens.")
+def check_allergen_swap(contains_declared_allergen: bool) -> bool:
+    if not isinstance(contains_declared_allergen, bool):
+        raise TypeError("contains_declared_allergen must be a boolean")
+    return contains_declared_allergen
